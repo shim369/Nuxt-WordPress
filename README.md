@@ -1,75 +1,41 @@
-# Nuxt 3 Minimal Starter
+# Nuxt × WordPress Headless Blog
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+**English** | [日本語](README.ja.md)
 
-## Setup
+A blog built with Nuxt 3 (TypeScript, Tailwind CSS) as the frontend and WordPress as a headless CMS.
+Posts are fetched from the WordPress REST API (`/wp-json/wp/v2/posts`).
 
-Make sure to install the dependencies:
+| | Stack |
+|---|---|
+| frontend | Nuxt 3 / Vue 3 / TypeScript / Tailwind CSS |
+| CMS | WordPress (REST API) |
+
+## Pages
+
+| Path | Content |
+|---|---|
+| `/` | Latest posts |
+| `/posts` | Post list |
+| `/posts/[id]` | Post detail |
+
+## Getting started
+
+### 1. WordPress
+
+1. Set up WordPress locally (for example with MAMP, Local or Docker).
+2. Copy [`wordpress/mu-plugins/rest-thumbnail-url.php`](wordpress/mu-plugins/rest-thumbnail-url.php) to `wp-content/mu-plugins/`.
+   It adds the featured image URL to each post in the REST API as `thumbnail_url`.
+3. Add a few posts with featured images.
+
+### 2. Nuxt
+
+Create `.env` and point it at the posts endpoint of your WordPress site.
 
 ```bash
-# npm
+API_BASE_URL=http://localhost:8888/wp01/wp-json/wp/v2/posts
+```
+
+```bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev   # http://localhost:3000
 ```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
