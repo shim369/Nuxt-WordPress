@@ -24,7 +24,7 @@
     "nuxt": "^3.4.1",
     "postcss": "^8.5.35",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5.2.2",
+    "typescript": "^7.1.2",
     "vue-tsc": "^1.8.11"
   }
 }
