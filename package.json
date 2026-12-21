@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@nuxt/devtools": "latest",
-    "@nuxt/kit": "^3.7.3",
+    "@nuxt/kit": "^4.7.1",
     "@nuxt/types": "^2.17.3",
     "@types/node": "^20.6.1",
     "@types/three": "^0.187.0",
