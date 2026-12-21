@@ -4,10 +4,6 @@
 
 An editorial-style, responsive frontend for WordPress, built with Nuxt 4.
 
-![Homepage preview](./assets/images/homepage-preview.jpg)
-
-<sub>Homepage screenshot</sub>
-
 ## Features
 
 - Fetches WordPress posts through the WordPress REST API.
