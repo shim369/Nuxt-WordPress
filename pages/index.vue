@@ -1,4 +1,6 @@
 <template>
+  <div>
+  <RibbonCanvas />
   <main class="relative z-20">
     <ScrollProgress :sections="sections" />
     <HomeHero :latest="posts?.[0]">
@@ -9,6 +11,7 @@
     <HomeArticles :posts="posts" :failed="!!error" />
     <HomeShowcase />
   </main>
+  </div>
 </template>
 
 <script setup lang="ts">
