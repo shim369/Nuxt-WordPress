@@ -1,3 +1,127 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(rgba(31, 78, 82, 0.03) 1px, transparent 0),
+      radial-gradient(rgba(31, 78, 82, 0.02) 1px, transparent 0);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+  }
+
+  ::selection {
+    @apply bg-teal-deep text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-teal-deep;
+    outline-style: solid;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-widest;
+  }
+
+  .heading {
+    @apply font-serif text-3xl font-bold text-teal-deep sm:text-4xl;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.68);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 20px 45px rgba(31, 78, 82, 0.12);
+  }
+
+  .article-card {
+    @apply overflow-hidden rounded-2xl border border-teal-deep/5 bg-white shadow-sm transition duration-500 ease-editorial;
+  }
+
+  .article-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 40px -12px rgba(31, 78, 82, 0.14);
+  }
+}
+
+/* v-reveal (plugins/reveal.ts) */
+.reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    translate 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* アクセントのアニメーション */
+.accent-spark {
+  transform-origin: center;
+  animation: pulse-spark 3s ease-in-out infinite;
+}
+
+.accent-float {
+  animation: float-slow 4.5s ease-in-out infinite;
+}
+
+@keyframes pulse-spark {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+  50% { transform: scale(1.22) rotate(12deg); opacity: 1; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* WordPress 本文 */
+.entry-content {
+  @apply leading-loose;
+}
+.entry-content > * + * { @apply mt-6; }
+.entry-content h2 { @apply mt-12 font-serif text-2xl font-bold leading-snug text-teal-deep; }
+.entry-content h3 { @apply mt-10 font-serif text-xl font-bold leading-snug text-teal-deep; }
+.entry-content h4 { @apply mt-8 font-bold text-teal-deep; }
+.entry-content a { @apply text-teal-deep underline underline-offset-4 hover:text-teal-hover; }
+.entry-content ul { @apply list-disc pl-6; }
+.entry-content ol { @apply list-decimal pl-6; }
+.entry-content img { @apply h-auto max-w-full rounded-xl; }
+.entry-content figcaption { @apply mt-2 text-center text-sm text-ink-muted; }
+.entry-content blockquote { @apply border-l-2 border-teal-deep/40 pl-5 text-ink-muted; }
+.entry-content pre { @apply overflow-x-auto rounded-xl bg-teal-hover p-5 text-sm leading-relaxed text-paper; }
+.entry-content :not(pre) > code { @apply rounded bg-paper-dark px-1.5 py-0.5 text-sm; }
+.entry-content table { @apply block overflow-x-auto text-sm; }
+.entry-content :is(th, td) { @apply border border-teal-deep/15 px-3 py-2; }
