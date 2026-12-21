@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+.editorial-wrap {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .editorial-wrap {
+    width: calc(100% - 36px);
+  }
+}
+
 @layer base {
   html {
     scroll-padding-top: 5rem;

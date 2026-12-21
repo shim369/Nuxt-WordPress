@@ -32,16 +32,13 @@
           A modern, seamless approach to headless content and expressive frontend architecture.
         </p>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#articles" class="label inline-flex items-center gap-3 rounded-full bg-teal-deep px-7 py-4 text-white shadow-lg shadow-teal-deep/20 transition duration-300 hover:-translate-y-0.5 hover:bg-teal-hover">
-            Explore the Articles
-            <span aria-hidden="true">→</span>
-          </a>
-          <slot name="actions" />
-        </div>
+        <a href="#articles" class="label inline-flex items-center gap-3 rounded-full bg-teal-deep px-7 py-4 text-white shadow-lg shadow-teal-deep/20 transition duration-300 hover:-translate-y-0.5 hover:bg-teal-hover">
+          Explore the Articles
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div v-if="latest" data-parallax="-0.1" class="hero__card">
+      <div v-if="latest" data-parallax="-0.1" data-parallax-desktop-only class="hero__card">
         <NuxtLink :to="`/posts/${latest.id}`" class="glass-card accent-float group block rounded-2xl p-5">
           <span class="mb-2 flex items-center justify-between text-xs text-ink-muted">
             <span class="font-semibold text-teal-deep">Latest</span>
