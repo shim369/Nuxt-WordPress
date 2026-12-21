@@ -1,41 +1,67 @@
-# Nuxt × WordPress Headless Blog
+# SW. — Nuxt × WordPress Journal
 
-[English](README.md) | **日本語**
+[English](./README.md) | **日本語**
 
-Nuxt 3(TypeScript・Tailwind CSS)をフロントエンドに、WordPress をヘッドレス CMS として使ったブログです。
-記事は WordPress の REST API(`/wp-json/wp/v2/posts`)から取得します。
+Nuxt 4 で構築した、WordPress 向けのエディトリアルなレスポンシブサイトです。
 
-| | 技術 |
-|---|---|
-| frontend | Nuxt 3 / Vue 3 / TypeScript / Tailwind CSS |
-| CMS | WordPress(REST API) |
+![トップページのプレビュー](./assets/images/homepage-preview.jpg)
 
-## ページ
+<sub>トップページのスクリーンショット</sub>
 
-| パス | 内容 |
-|---|---|
-| `/` | 最新の記事 |
-| `/posts` | 記事一覧 |
-| `/posts/[id]` | 記事詳細 |
+## 主な機能
 
-## 起動方法
+- WordPress REST API 経由で記事を取得します。
+- ホーム、記事一覧、記事詳細ページを備えています。
+- レスポンシブなエディトリアルレイアウトを採用し、デスクトップではスクロール連動のヒーロー演出を表示します。
+- ユーザーの視差効果を減らす設定に対応します。
 
-### 1. WordPress
+## 技術スタック
 
-1. 手元に WordPress を用意します(MAMP・Local・Docker など)。
-2. [`wordpress/mu-plugins/rest-thumbnail-url.php`](wordpress/mu-plugins/rest-thumbnail-url.php) を `wp-content/mu-plugins/` にコピーします。
-   REST API の各記事に、アイキャッチ画像の URL が `thumbnail_url` として入ります。
-3. アイキャッチ画像つきの記事をいくつか作ります。
+Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS 3 · WordPress REST API
 
-### 2. Nuxt
+## はじめ方
 
-`.env` を作り、WordPress の記事の API の URL を書きます。
+### 必要な環境
 
-```bash
-API_BASE_URL=http://localhost:8888/wp01/wp-json/wp/v2/posts
-```
+- Node.js と npm
+- REST API が利用可能な WordPress サイト
+
+### 依存関係をインストール
 
 ```bash
 npm install
-npm run dev   # http://localhost:3000
 ```
+
+### WordPress API を設定
+
+[`wordpress/mu-plugins/rest-thumbnail-url.php`](./wordpress/mu-plugins/rest-thumbnail-url.php) を WordPress の `wp-content/mu-plugins/` にコピーします（ディレクトリがなければ作成してください）。REST API の記事データに、アイキャッチ画像の URL が `thumbnail_url` として追加されます。
+
+プロジェクトのルートに `.env` ファイルを作成し、`API_BASE_URL` に WordPress の投稿エンドポイントを設定します。
+
+```env
+API_BASE_URL=https://your-wordpress.example/wp-json/wp/v2/posts
+```
+
+上記の例を、ご自身のサイトの `/wp-json/wp/v2/posts` エンドポイントに置き換えてください。
+記事カードを表示するには、WordPress にアイキャッチ画像つきの記事を追加してください。
+
+### 開発サーバーを起動
+
+```bash
+npm run dev
+```
+
+[http://localhost:3000](http://localhost:3000) を開きます。
+
+### ビルドとプレビュー
+
+```bash
+npm run build
+npm run preview
+```
+
+## ページ
+
+- `/` — ホーム
+- `/posts` — 記事一覧
+- `/posts/:id` — 記事詳細

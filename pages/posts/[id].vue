@@ -1,35 +1,23 @@
 <template>
-  <main class="min-h-[100vh]">
-    <div class="max-w-[1200px] container mx-auto pt-[100px] p-5">
-      <h2 class="text-3xl">ブログ記事詳細ページ</h2>
-      <div v-if="post" class="p-6 mt-10 shadow rounded">
-        <h2 class="text-3xl mb-5">{{ post.title.rendered }}</h2>
-        <time class="mb-5 block">{{ formatDate(post.date) }} </time>
-        <div><img v-if="post.thumbnail_url" :src="post.thumbnail_url" :alt="post.title.rendered" class="w-full h-auto"></div>
-        <div v-html="post.content.rendered" class="mt-4"></div>
-      </div>
-    </div>
+  <main class="container-page relative z-20 min-h-screen pb-20 pt-32 md:pt-40">
+    <article v-if="post" class="mx-auto max-w-3xl">
+      <NuxtLink to="/posts" class="label text-teal-deep underline-offset-4 hover:underline">← 記事一覧へ</NuxtLink>
+      <h1 class="mb-4 mt-8 font-serif text-3xl font-bold leading-tight text-teal-deep sm:text-5xl sm:leading-tight">{{ title }}</h1>
+      <time :datetime="post.date" class="text-sm text-ink-muted">{{ formatDate(post.date) }}</time>
+      <img v-if="post.thumbnail_url" :src="post.thumbnail_url" alt="" class="mt-10 h-auto w-full rounded-2xl shadow-lg shadow-teal-deep/10">
+      <div class="entry-content mt-10" v-html="post.content.rendered" />
+    </article>
+    <PostsNotice v-else failed />
   </main>
 </template>
 
 <script setup lang="ts">
-import { useRuntimeConfig, useFetch, useRoute } from '#app';
-import type { Wpdata } from '@/types/wpdata';
-const config = useRuntimeConfig();
-const apiUrl = config.public.API_BASE_URL;
+const { data: post, error } = await usePost(Number(useRoute().params.id))
 
-const id: number = Number(useRoute().params.id);
+if (error.value?.statusCode === 404) {
+  throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
+}
 
-const { data: post } = await useFetch<Wpdata[]>(
-  `${apiUrl}/${id}`
-);
-
-const formatDate = (dateString: Date) => {
-  const date = new Date(dateString);
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-
-  return `${year}.${month}.${day}`;
-};
+const title = computed(() => toPlainText(post.value?.title.rendered))
+useHead({ title: () => `${title.value || 'Article'} | SW Nuxt-WordPress` })
 </script>

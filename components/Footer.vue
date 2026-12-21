@@ -1,14 +1,91 @@
 <template>
-<footer class="w-full p-4 bg-white border-t border-gray-200 shadow md:flex md:items-center md:justify-between md:p-6 dark:bg-gray-800 dark:border-gray-600">
-    <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">&copy; 2024 Nuxt WordPress
-    </span>
-    <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
-        <li>
-            <NuxtLink to="/" class="hover:underline me-4 md:me-6">Home</NuxtLink>
-        </li>
-        <li>
-            <NuxtLink to="/posts/" class="hover:underline me-4 md:me-6">Blog</NuxtLink>
-        </li>
-    </ul>
-</footer>
+  <footer class="site-footer">
+    <div class="editorial-wrap">
+      <div class="footer-top">
+        <NuxtLink to="/" class="footer-brand">SW. <span>Digital Journal</span></NuxtLink>
+        <nav class="footer-links" aria-label="フッターナビゲーション">
+          <NuxtLink to="/">Home</NuxtLink>
+          <NuxtLink to="/posts">Articles</NuxtLink>
+          <NuxtLink to="/#showcase">Showcase</NuxtLink>
+          <a href="https://github.com/shim369/Nuxt-WordPress" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SW. All rights reserved.</span>
+        <span>Designed with clarity, warmth &amp; intention.</span>
+      </div>
+    </div>
+  </footer>
 </template>
+
+<style scoped>
+.site-footer {
+  padding: 42px 0 30px;
+  background: #f4f1e9;
+  color: #69736c;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #d9ddd4;
+}
+
+.footer-brand {
+  color: #244c42;
+  font: 500 25px 'Playfair Display', Georgia, serif;
+  text-decoration: none;
+}
+
+.footer-brand span {
+  font: 500 10px 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.footer-links a:hover {
+  color: #244c42;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 18px;
+  color: #89938b;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 650px) {
+  .footer-top,
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-links {
+    gap: 17px;
+  }
+}
+</style>

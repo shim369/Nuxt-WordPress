@@ -4,8 +4,11 @@ export interface Wpdata {
         rendered: string;
     }
     thumbnail_url?: string;
-    date: Date;
+    date: string;
     content: {
+        rendered: string;
+    };
+    excerpt?: {
         rendered: string;
     };
 }
