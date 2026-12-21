@@ -1,105 +1,60 @@
 <template>
-    <nav class="fixed w-full p-6 bg-white">
-      <div class="flex items-center justify-between">
-  
-        <!-- Header logo -->
-        <div>
-          <Tailwind />
-        </div>
-  
-        <!-- Mobile toggle -->
-        <div class="md:hidden">
-          <button @click="drawer">
-            <svg 
-              class="h-8 w-8 fill-current text-black"
-              fill="none" stroke-linecap="round" 
-              stroke-linejoin="round" stroke-width="2" 
-              viewBox="0 0 24 24" stroke="currentColor">
-                <path d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
-        </div>
-  
-        <!-- Navbar -->
-        <div class="hidden md:block">
-          <ul class="flex space-x-8 font-sans">
-            <li><NuxtLink to="/" class="">Home</NuxtLink></li>
-            <li><NuxtLink to="/posts/" class="">Blog</NuxtLink></li>
-          </ul>
-        </div>
-  
-        <!-- Dark Background Transition -->
-        <transition
-          enter-class="opacity-0"
-          enter-active-class="ease-out transition-medium"
-          enter-to-class="opacity-100"
-          leave-class="opacity-100"
-          leave-active-class="ease-out transition-medium"
-          leave-to-class="opacity-0"
+  <nav aria-label="メインナビゲーション" @keydown.esc="isOpen = false">
+    <div class="container-page flex h-16 items-center justify-between md:h-20">
+      <BrandLogo />
+
+      <ul class="label hidden items-center gap-8 text-ink-muted md:flex">
+        <li v-for="link in links" :key="link.to">
+          <NuxtLink
+            :to="link.to"
+            class="border-b pb-0.5 transition-colors hover:text-teal-deep"
+            :class="isActive(link.to) ? 'border-teal-deep text-teal-deep' : 'border-transparent'"
+          >
+            {{ link.label }}
+          </NuxtLink>
+        </li>
+      </ul>
+
+      <button
+        type="button"
+        class="-mr-2 rounded-lg p-2 text-teal-deep transition-colors hover:bg-paper-dark md:hidden"
+        aria-controls="mobile-menu"
+        :aria-expanded="isOpen"
+        :aria-label="isOpen ? 'メニューを閉じる' : 'メニューを開く'"
+        @click="isOpen = !isOpen"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+          <path :d="isOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h10'" />
+        </svg>
+      </button>
+    </div>
+
+    <ul v-show="isOpen" id="mobile-menu" class="label border-t border-teal-deep/10 bg-paper px-5 py-2 text-ink-muted md:hidden">
+      <li v-for="link in links" :key="link.to">
+        <NuxtLink
+          :to="link.to"
+          class="block py-3"
+          :class="{ 'text-teal-deep': isActive(link.to) }"
+          @click="isOpen = false"
         >
-          <div @keydown.esc="isOpen = false" v-show="isOpen" class="z-10 fixed inset-0 transition-opacity">
-              <div @click="isOpen = false" class="absolute inset-0 bg-black opacity-50" tabindex="0"></div>
-          </div>
-        </transition>
-  
-        <!-- Drawer Menu -->
-        <aside class="p-5 transform top-0 left-0 w-64 bg-white fixed h-full overflow-auto ease-in-out transition-all duration-300 z-30" :class="isOpen ? 'translate-x-0' : '-translate-x-full'">
-          
-          <div class="close">
-            <button class="absolute top-0 right-0 mt-4 mr-4" @click=" isOpen = false">
-              <svg 
-                class="w-6 h-6"
-                fill="none" stroke-linecap="round" 
-                stroke-linejoin="round" stroke-width="2"
-                viewBox="0 0 24 24" stroke="currentColor">
-                <path d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
-            </button>
-          </div>
-  
-          <span @click="isOpen = false" class="flex w-full items-center p-4 border-b">
-            <Tailwind />
-          </span>
-  
-          <ul class="divide-y font-sans">
-            <li><a href="#" @click="isOpen = false" class="my-4 inline-block">Home</a></li>
-            <li><a href="#" @click="isOpen = false" class="my-4 inline-block">Services</a></li>
-            <li><a href="#" @click="isOpen = false" class="my-4 inline-block">Features</a></li>
-          </ul>
-  
-        </aside>
-  
-      </div>
-    </nav>
-  </template>
-  
-  <script>
-  export default {
-    data() {
-      return {
-        isOpen: false
-      };
-    },
-    methods: {
-      drawer() {
-        this.isOpen = !this.isOpen;
-      }
-    },
-    watch: {
-      isOpen: {
-        immediate: true,
-        handler(isOpen) {
-          if (process.client) {
-            if (isOpen) document.body.style.setProperty("overflow", "hidden");
-            else document.body.style.removeProperty("overflow");
-          }
-        }
-      }
-    },
-    mounted() {
-      document.addEventListener("keydown", e => {
-        if (e.keyCode == 27 && this.isOpen) this.isOpen = false;
-      });
-    }
-  };
-  </script>
+          {{ link.label }}
+        </NuxtLink>
+      </li>
+    </ul>
+  </nav>
+</template>
+
+<script setup lang="ts">
+const links = [
+  { label: 'Home', to: '/' },
+  { label: 'Articles', to: '/posts' },
+  { label: 'Showcase', to: '/#showcase' },
+  { label: 'Contact', to: '#contact' },
+]
+
+const route = useRoute()
+const isOpen = ref(false)
+
+const isActive = (to: string) =>
+  to === '/' ? route.path === '/' : route.path.startsWith(to)
+</script>
