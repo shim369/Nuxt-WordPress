@@ -34,6 +34,8 @@ npm install
 
 ### Configure the WordPress API
 
+Copy [`wordpress/mu-plugins/rest-thumbnail-url.php`](./wordpress/mu-plugins/rest-thumbnail-url.php) into your WordPress site's `wp-content/mu-plugins/` directory (create the directory if needed). This adds each post's featured image URL to the REST API response as `thumbnail_url`.
+
 Create a `.env` file in the project root and set `API_BASE_URL` to the WordPress posts endpoint:
 
 ```env
@@ -41,6 +43,7 @@ API_BASE_URL=https://your-wordpress.example/wp-json/wp/v2/posts
 ```
 
 Replace the example URL with your site's `/wp-json/wp/v2/posts` endpoint.
+Add posts with featured images to WordPress to populate the article cards.
 
 ### Run the development server
 

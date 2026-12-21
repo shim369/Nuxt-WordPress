@@ -34,6 +34,8 @@ npm install
 
 ### WordPress API を設定
 
+[`wordpress/mu-plugins/rest-thumbnail-url.php`](./wordpress/mu-plugins/rest-thumbnail-url.php) を WordPress の `wp-content/mu-plugins/` にコピーします（ディレクトリがなければ作成してください）。REST API の記事データに、アイキャッチ画像の URL が `thumbnail_url` として追加されます。
+
 プロジェクトのルートに `.env` ファイルを作成し、`API_BASE_URL` に WordPress の投稿エンドポイントを設定します。
 
 ```env
@@ -41,6 +43,7 @@ API_BASE_URL=https://your-wordpress.example/wp-json/wp/v2/posts
 ```
 
 上記の例を、ご自身のサイトの `/wp-json/wp/v2/posts` エンドポイントに置き換えてください。
+記事カードを表示するには、WordPress にアイキャッチ画像つきの記事を追加してください。
 
 ### 開発サーバーを起動
 
