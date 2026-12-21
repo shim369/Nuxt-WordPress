@@ -20,7 +20,7 @@
 <script setup lang="ts">
 const props = defineProps<{ sections: { id: string, label: string }[] }>()
 
-const activeId = ref(props.sections[0].id)
+const activeId = ref(props.sections[0]?.id ?? '')
 const percent = ref(0)
 
 const update = () => {
@@ -33,7 +33,7 @@ const update = () => {
     return el && el.getBoundingClientRect().top <= window.innerHeight * 0.4
   })
   const current = percent.value === 100 ? props.sections.at(-1) : reached.at(-1)
-  activeId.value = (current ?? props.sections[0]).id
+  activeId.value = (current ?? props.sections[0])?.id ?? ''
 }
 
 onMounted(() => {

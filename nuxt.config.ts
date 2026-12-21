@@ -23,6 +23,8 @@ export default defineNuxtConfig({
     options: { scrollBehaviorType: 'smooth' },
   },
   devtools: { enabled: true },
+  // 同梱の WordPress 本体を型チェック対象から外す
+  typescript: { tsConfig: { exclude: ['../wordpress'] } },
   modules: ['@nuxtjs/tailwindcss'],
   tailwindcss: { cssPath: '~/assets/css/main.css' },
 })
