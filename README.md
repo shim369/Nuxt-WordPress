@@ -1,75 +1,64 @@
-# Nuxt 3 Minimal Starter
+# SW. — Nuxt × WordPress Journal
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+**English** | [日本語](./README.ja.md)
 
-## Setup
+An editorial-style, responsive frontend for WordPress, built with Nuxt 4.
 
-Make sure to install the dependencies:
+![Homepage preview](./assets/images/homepage-preview.jpg)
+
+<sub>Homepage screenshot</sub>
+
+## Features
+
+- Fetches WordPress posts through the WordPress REST API.
+- Includes a homepage, article index, and article detail pages.
+- Responsive editorial layouts with desktop scroll-linked hero motion.
+- Respects the user's reduced-motion preference.
+
+## Tech stack
+
+Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS 3 · WordPress REST API
+
+## Getting started
+
+### Prerequisites
+
+- Node.js and npm
+- A WordPress site with its REST API available
+
+### Install dependencies
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+### Configure the WordPress API
 
-Start the development server on `http://localhost:3000`:
+Create a `.env` file in the project root and set `API_BASE_URL` to the WordPress posts endpoint:
+
+```env
+API_BASE_URL=https://your-wordpress.example/wp-json/wp/v2/posts
+```
+
+Replace the example URL with your site's `/wp-json/wp/v2/posts` endpoint.
+
+### Run the development server
 
 ```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Open [http://localhost:3000](http://localhost:3000).
 
-Build the application for production:
+### Build and preview
 
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
 npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Pages
+
+- `/` — Homepage
+- `/posts` — Article index
+- `/posts/:id` — Article detail
