@@ -1,10 +1,23 @@
 <template>
   <main class="relative z-20">
-    <HomeHero :latest="posts?.[0]" />
+    <ScrollProgress :sections="sections" />
+    <HomeHero :latest="posts?.[0]">
+      <template #actions>
+        <MotionGuide />
+      </template>
+    </HomeHero>
     <HomeArticles :posts="posts" :failed="!!error" />
+    <HomeShowcase />
   </main>
 </template>
 
 <script setup lang="ts">
+const sections = [
+  { id: 'home', label: 'Home' },
+  { id: 'articles', label: 'Articles' },
+  { id: 'showcase', label: 'Showcase' },
+  { id: 'contact', label: 'Contact' },
+]
+
 const { data: posts, error } = await usePosts(5)
 </script>
