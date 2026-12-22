@@ -15,7 +15,7 @@
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 90px; /* fixed header is 82px tall */
   }
 
   body {
