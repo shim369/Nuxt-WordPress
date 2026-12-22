@@ -4,6 +4,8 @@
 
 Nuxt 4 で構築した、WordPress 向けのエディトリアルなレスポンシブサイトです。
 
+![トップページ（デスクトップ・幅1440px）](./docs/screenshot-home.jpg)
+
 ## 主な機能
 
 - WordPress REST API 経由で記事を取得します。
