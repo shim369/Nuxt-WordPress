@@ -13,7 +13,7 @@
       >
     </div>
 
-    <div class="container-page hero__body">
+    <div class="editorial-wrap hero__body">
       <div class="max-w-xl">
         <p class="label mb-6 flex items-center gap-2.5 text-teal-deep">
           <svg class="accent-spark h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
