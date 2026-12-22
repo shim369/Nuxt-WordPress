@@ -8,6 +8,7 @@
         height="768"
         fetchpriority="high"
         data-parallax="0.12"
+        data-parallax-desktop-only
         class="hero__image"
       >
     </div>
